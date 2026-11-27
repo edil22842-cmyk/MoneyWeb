@@ -438,6 +438,55 @@ function updateCategories() {
   select.innerHTML = categories[type].map(c => `<option>${c}</option>`).join("");
 }
 
+function adminPanel() {
+  if (!isAdmin) {
+    return `
+      <div class="card">
+        <h2>Доступ запрещён</h2>
+        <p>У тебя нет прав администратора.</p>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="page-header">
+      <h1>Админ-панель</h1>
+      <p class="muted">Управление и мониторинг MoneyWeb</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="card">
+        <h3>Статус доступа</h3>
+        <h2 style="color:#159B59">ADMIN</h2>
+        <p class="muted">Права подтверждены Firebase</p>
+      </div>
+
+      <div class="card">
+        <h3>Текущий аккаунт</h3>
+        <p>${escapeHTML(currentUser.email)}</p>
+      </div>
+
+      <div class="card">
+        <h3>Пользователи</h3>
+        <h2>—</h2>
+        <p class="muted">Подключим безопасную статистику</p>
+      </div>
+
+      <div class="card">
+        <h3>Системные события</h3>
+        <h2>—</h2>
+        <p class="muted">Подключим журнал событий</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Безопасность</h2>
+      <p>Доступ администратора подтверждается через Firebase Custom Claims.</p>
+      <p class="muted">Личные финансовые данные пользователей не отображаются.</p>
+    </div>
+  `;
+}
+
 function render() {
   applyTheme();
   let content = "";
