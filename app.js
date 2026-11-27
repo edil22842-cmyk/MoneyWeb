@@ -435,14 +435,10 @@ function render() {
   applyTheme();
   let content = "";
   if (currentPage === "Главная") content = dashboard();
-  if (currentPage === "Операции") content = operations();
-  if (currentPage === "История") content = historyPage();
-  if (currentPage === "Статистика") content = statistics();
-  if (currentPage === "Настройки") content = settings();
+  ...
   shell(content);
   bindPage();
 }
-
 onAuthStateChanged(auth, async user => {
   currentUser = user;
   isAdmin = false;
