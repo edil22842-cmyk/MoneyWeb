@@ -13,6 +13,7 @@ import {
 const app = document.getElementById("app");
 
 let currentUser = null;
+let isAdmin = false;
 let transactions = [];
 let currentPage = "Главная";
 let currency = localStorage.getItem("moneyCurrency") || "EUR";
