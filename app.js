@@ -445,16 +445,31 @@ function render() {
 
 onAuthStateChanged(auth, async user => {
   currentUser = user;
+  isAdmin = false;
+
   if (!user) {
     showAuth();
     return;
   }
 
   try {
+    // Проверяем настоящие админские права Firebase
+    const token = await user.getIdTokenResult(true);
+    isAdmin = token.claims.admin === true;
+
     await loadTransactions();
     render();
+
   } catch (err) {
-    app.innerHTML = `<div class="auth-wrap"><div class="card"><h2>Не удалось загрузить данные</h2><p>${escapeHTML(err.message)}</p><button class="primary-btn" id="retry">Повторить</button></div></div>`;
-    document.getElementById("retry").onclick = () => onAuthStateChanged(auth, () => {});
+    app.innerHTML = `
+      <div class="auth-wrap">
+        <div class="card">
+          <h2>Не удалось загрузить данные</h2>
+          <p>${escapeHTML(err.message)}</p>
+          <button class="primary-btn" id="retry">Повторить</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("retry").onclick = () => location.reload();
   }
 });
