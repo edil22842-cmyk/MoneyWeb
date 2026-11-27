@@ -155,9 +155,16 @@ function shell(content) {
       <aside class="sidebar">
         <div class="logo">Money<span>Web</span></div>
         <nav class="nav">
-          ${["Главная", "Операции", "История", "Статистика", "Настройки"].map(page =>
-            `<button class="${currentPage === page ? "active" : ""}" data-page="${page}">${page}</button>`
-          ).join("")}
+          ${[
+  "Главная",
+  "Операции",
+  "История",
+  "Статистика",
+  "Настройки",
+  ...(isAdmin ? ["Админ-панель"] : [])
+].map(page =>
+  `<button class="${currentPage === page ? "active" : ""}" data-page="${page}">${page}</button>`
+).join("")}
         </nav>
         <div style="margin-top:auto">
           <div class="muted">${escapeHTML(currentUser.email)}</div>
